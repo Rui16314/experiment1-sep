@@ -1,0 +1,14 @@
+
+{% extends "global/Layout.html" %}
+{% block content %}
+<h2>Session: {{ view.app_name|title }}</h2>
+<div class="notice">
+  <p>Each round you receive a valuation drawn uniformly from 0.00 to 100.00. You then have <b>{{ bid_seconds }}</b> seconds to submit a sealed bid.</p>
+  <ul>
+    <li>First-price: winner pays their own bid.</li>
+    <li>Second-price: winner pays the opponent's bid.</li>
+    <li>Ties: expected payoff is <em>0.5 × (valuation − price)</em>.</li>
+  </ul>
+</div>
+{% next_button %}
+{% endblock %}

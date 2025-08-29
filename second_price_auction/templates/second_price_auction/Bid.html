@@ -1,0 +1,11 @@
+
+{% extends "global/Layout.html" %}
+{% block content %}
+<h3>Your valuation: <b>{{ valuation }}</b></h3>
+<p>Enter your sealed bid below. You have {{ timeout_seconds }} seconds.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ formfields }}
+  {% next_button %}
+</form>
+{% endblock %}
